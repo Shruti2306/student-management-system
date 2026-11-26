@@ -1,10 +1,18 @@
 
 function Header() {
   return (
-    <div>
-      <h1>Student Management System</h1>
-      <p>Manage your students here.</p>
-    </div>
+    <header className="app-header">
+      <div className="header-container">
+        <div className="header-brand">
+          <div className="header-logo">S</div>
+          <h2>Student Portal</h2>
+        </div>
+
+        <nav className="header-nav">
+          <span className="nav-active">Dashboard</span>
+        </nav>
+      </div>
+    </header>
   );
 }
 
