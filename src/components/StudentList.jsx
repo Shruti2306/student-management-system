@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import SearchBar from './SearchBar';
 import StudentCard from './StudentCard';
+import StudentForm from './StudentForm';
 
 
 function StudentList() {
@@ -88,49 +89,15 @@ return (
   <div className="student-container">
 
     <SearchBar searchTerm={searchTerm} onSearch={setSearchTerm}/>
-    <div className="form-card">
-      <h2>{editId !== null ? "Edit Student" : "Add New Student"}</h2>
-
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label>Student Name</label>
-          <input
-            type="text"
-            placeholder="Enter student name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
-        </div>
-
-        <div className="form-group">
-          <label>Course</label>
-          <input
-            type="text"
-            placeholder="Enter course name"
-            value={course}
-            onChange={(e) => setCourse(e.target.value)}
-            required
-          />
-        </div>
-
-        <div className="form-buttons">
-          <button type="submit" className="btn-primary">
-            {editId !== null ? "Update Student" : "Add Student"}
-          </button>
-
-          {editId !== null && (
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={handleCancel}
-            >
-              Cancel
-            </button>
-          )}
-        </div>
-      </form>
-    </div>
+    <StudentForm
+    name={name}
+    course={course}
+    onNameChange={setName}
+    onCourseChange={setCourse}
+    onSubmit={handleSubmit}
+    isEditing={editId !==null}
+    onCancel={handleCancel}
+    />
 
     <div className="list-section">
       <div className="list-heading">
